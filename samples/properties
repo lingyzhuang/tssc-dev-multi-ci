@@ -18,7 +18,7 @@ export PIPELINE__REPO__BRANCH=main
 export DEFAULT__DEPLOYMENT__NAMESPACE__PREFIX=tssc-app
 
 export RHTAP__DEFAULT__NAMESPACE=tssc
-export ARGOCD__DEFAULT__NAMESPACE=tssc-gitops
+export ARGOCD__DEFAULT__NAMESPACE=gitops
 export ARGOCD__DEFAULT__INSTANCE=default
 export ARGOCD__DEFAULT__PROJECT=default
 

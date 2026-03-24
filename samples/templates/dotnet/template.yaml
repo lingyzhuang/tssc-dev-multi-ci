@@ -272,7 +272,7 @@ spec:
           # actual src image will be updated by the CI pipeline.
           srcImage: '${{ parameters.imageRegistry }}/${{ parameters.imageOrg }}/${{ parameters.imageName }}'
           port: 8081
-          argoNS: tssc-gitops
+          argoNS: gitops
           argoProject: default
           ciType: ${{ parameters.ciType }}
           gitRepoOwner: ${{ parameters.workspace if parameters.hostType === 'Bitbucket' else (parameters.ghOwner if parameters.hostType === 'GitHub' else parameters.glOwner) }}
@@ -315,7 +315,7 @@ spec:
           # actual src image will be updated by the CI pipeline.
           srcImage: '${{ parameters.imageRegistry }}/${{ parameters.imageOrg }}/${{ parameters.imageName }}'
           port: 8081
-          argoNS: tssc-gitops
+          argoNS: gitops
           argoProject: default
           hostType: ${{ parameters.hostType }}
           username: ${{ parameters.bbOwner }}
@@ -387,7 +387,7 @@ spec:
         appName: ${{ parameters.name }}-app-of-apps
         # name set in rhdh config
         argoInstance: default
-        namespace: tssc-gitops
+        namespace: gitops
         repoUrl: https://${{ parameters.ghHost if parameters.hostType === 'GitHub' else (parameters.glHost if parameters.hostType === 'GitLab' else parameters.bbHost) }}${{ ":"+parameters.glPort if parameters.hostType === 'GitLab' and parameters.glPort != 443 }}/${{ parameters.workspace if parameters.hostType === 'Bitbucket' else (parameters.ghOwner if parameters.hostType === 'GitHub' else parameters.glOwner) }}/${{ parameters.repoName }}-gitops.git
         path: './app-of-apps'
     # The wait for Repository CRs to be created, so the creation of the source repository triggers the first build.
